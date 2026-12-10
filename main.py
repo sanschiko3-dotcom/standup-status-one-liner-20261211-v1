@@ -1,10 +1,14 @@
+"""Daily-standup status update: shipped / working on / blocked, limited to 160 characters."""
+
 import os
 from pathlib import Path
+
+MAX_CHARS = 160
 
 TEXT = "Shipped the retry logic, now babysitting a cron job that only fails at 3am — blocked on the human who keeps renaming the endpoint."
 
 assert "\n" not in TEXT.strip()
-assert 1 <= len(TEXT) <= 160
+assert 1 <= len(TEXT) <= MAX_CHARS
 
 
 def main():
